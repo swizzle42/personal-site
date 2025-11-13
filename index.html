@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sam Wilson's CV</title>
+    <!-- 1. Link to our new CSS file -->
+    <link rel="stylesheet" href="style/style.css">
+    <!-- 2. Load the compiled Elm code -->
+    <!-- You will need to run: elm make Main.elm --output=elm.js -->
+    <script src="elm.js"></script>
+</head>
+<body>
+    <!-- 3. This is where our Elm app will be loaded -->
+    <div id="app"></div>
+
+    <!-- 4. Find the 'app' div and tell Elm to run inside it -->
+    <script>
+        var app = Elm.Main.init({
+            node: document.getElementById('app')
+        });
+    </script>
+</body>
+</html>

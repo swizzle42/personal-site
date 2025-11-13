@@ -1,0 +1,286 @@
+/* * =============================================
+ * CLASSIC & PROFESSIONAL CV STYLESHEET (SERIF)
+ * =============================================
+ */
+
+/* * -- Import modern serif (Source Serif 4) and sans-serif (Lato)
+ * -- Place this @import at the very top of your CSS file.
+ */
+@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+/* * -- 1. Root Variables (Grayscale Palette)
+ */
+:root {
+    --color-text-heading: #111;    /* Near-black for headings */
+    --color-text-body: #333;       /* Dark gray for main text */
+    --color-text-subtle: #666;     /* Lighter gray for sub-text, dates */
+    --color-background-page: #f0f2f5; /* Very light gray page background */
+    --color-background-cv: #ffffff;   /* Pure white CV paper */
+    --color-border: #ddd;         /* Light gray for borders */
+
+    /* Font stack */
+    --font-heading: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    --font-body: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    --font-meta: 'Lato', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+/* * -- 2. General Page Setup
+ */
+body {
+    font-family: var(--font-body);
+    font-weight: 400;
+    line-height: 1.65;
+    background-color: var(--color-background-page);
+    color: var(--color-text-body);
+    margin: 0;
+    padding: 0;
+}
+
+/* * -- 3. The Main CV Container
+ */
+.cv-container {
+    max-width: 850px;
+    margin: 2.5em auto;
+    background-color: var(--color-background-cv);
+    padding: 3em;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+    border-radius: 8px;
+}
+
+/* * -- 4. Header: Name and Contact Info
+ */
+.cv-header {
+    text-align: center;
+    margin-bottom: 2em;
+    padding-bottom: 1.5em;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.cv-name {
+    font-family: var(--font-heading);
+    font-size: 2.75em;
+    font-weight: 700;
+    margin-bottom: 0.1em;
+    color: var(--color-text-heading);
+    letter-spacing: -1px;
+}
+
+.cv-contact {
+    font-family: var(--font-meta); /* Using sans-serif for clarity */
+    font-size: 0.95em;
+    color: var(--color-text-subtle);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5em;
+    margin-top: 0.5em;
+}
+
+.cv-contact a {
+    color: var(--color-text-body);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: color 0.2s ease;
+}
+.cv-contact a:hover {
+    color: var(--color-text-subtle); /* Gray out on hover */
+}
+
+/* * -- 5. Professional Summary
+ */
+.cv-summary {
+    text-align: center;
+    margin-bottom: 2.5em;
+}
+
+.cv-summary-text {
+    font-style: italic; /* Italics look great with serifs */
+    font-size: 1.1em;
+    line-height: 1.7;
+    color: var(--color-text-body);
+    max-width: 90%;
+    margin: 0 auto;
+}
+
+/* * -- 6. Reusable Section
+ */
+.cv-section {
+    margin-bottom: 1.5em;
+}
+
+.cv-section-title {
+    font-family: var(--font-heading);
+    font-size: 1.3em;
+    font-weight: 700;
+    color: var(--color-text-heading);
+    text-transform: uppercase;
+    letter-spacing: 1px; /* Uppercase serif needs spacing */
+    border-bottom: 2px solid var(--color-text-heading); /* Strong black border */
+    padding-bottom: 0.3em;
+    margin-top: 1.5em;
+    margin-bottom: 1.25em;
+}
+
+/* * -- 7. Reusable Entry (Experience/Projects)
+ */
+.cv-entry {
+    margin-bottom: 1.75em;
+}
+
+.cv-entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.25em;
+}
+
+.cv-entry-title {
+    font-family: var(--font-heading);
+    font-size: 1.15em;
+    font-weight: 700;
+    color: var(--color-text-heading);
+}
+
+.cv-entry-dates {
+    font-family: var(--font-meta); /* Sans-serif for dates */
+    font-size: 1.0em;
+    font-weight: 400;
+    color: var(--color-text-subtle);
+    flex-shrink: 0;
+    margin-left: 1em;
+    font-style: italic;
+}
+
+.cv-entry-institution {
+    font-style: italic;
+    font-weight: 400;
+    margin: 0.1em 0;
+    color: var(--color-text-subtle);
+}
+
+/* * -- 8. Lists (for entries and skills)
+ */
+.cv-entry-list,
+.cv-list {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 0.75em;
+}
+
+/* Use > to select only DIRECT children */
+.cv-entry-list > li,
+.cv-list > li {
+    position: relative;
+    padding-left: 22px; /* Space for the custom bullet */
+    margin-bottom: 0.6em;
+}
+
+/* Custom bullet point (em-dash) - applies ONLY to direct children */
+.cv-entry-list > li::before {
+    content: '—'; /* Em-dash for a classic, literary feel */
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--color-text-subtle);
+    font-weight: bold;
+}
+
+/* Allow nested lists to have their default style */
+.cv-entry-list li ul {
+    list-style: disc; /* Or 'square', 'circle', etc. */
+    padding-left: 20px;
+    margin-top: 0.5em;
+}
+
+/* Fix spacing for nested list items */
+.cv-entry-list li ul li {
+    padding-left: 0; /* Remove parent's padding */
+    margin-bottom: 0.4em;
+}
+
+/* Remove the custom bullet from nested list items */
+.cv-entry-list li ul li::before {
+    content: none;
+}
+
+/* * -- 9. Skills Table
+ */
+.skills-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.skills-table td {
+    padding: 0.75em 0.5em;
+    vertical-align: top;
+    border-bottom: 1px solid #f0f0f0; /* Light line between rows */
+}
+
+.skills-table tr:last-child td {
+    border-bottom: none;
+}
+
+.skills-table-key {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    width: 25%;
+    color: var(--color-text-heading);
+    padding-right: 1em;
+}
+
+/* * -- 10. Responsiveness
+ * -- No changes needed here, variables handle the theme.
+ */
+@media (max-width: 768px) {
+    .cv-container {
+        margin: 0;
+        padding: 1.5em;
+        border-radius: 0;
+        box-shadow: none;
+    }
+    
+    body {
+        background-color: var(--color-background-cv);
+    }
+
+    .cv-name {
+        font-size: 2.2em;
+    }
+    
+    .cv-contact {
+        flex-direction: column;
+        gap: 0.5em;
+        align-items: center;
+    }
+    
+    .cv-entry-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cv-entry-dates {
+        margin-left: 0;
+        margin-top: 0.25em;
+        font-size: 0.9em;
+    }
+
+    .skills-table-key,
+    .skills-table td {
+        display: block;
+        width: 100%;
+    }
+    
+    .skills-table-key {
+        padding-top: 1em;
+        padding-bottom: 0.25em;
+    }
+    
+    .skills-table td {
+        padding-top: 0;
+        padding-left: 0;
+        padding-bottom: 1em;
+        border-bottom: 1px solid #f0f0f0;
+    }
+}
